@@ -1,0 +1,11 @@
+MI EMPRENDIMIENTO - CATÁLOGO ONLINE
+
+Este paquete conserva la aplicación y agrega una Netlify Function que guarda productos en Netlify Blobs.
+
+IMPORTANTE: antes de publicar, configurar en Netlify la variable de entorno CATALOG_ADMIN_TOKEN con una contraseña larga y única. No compartirla con clientes ni incluirla en archivos públicos.
+
+Después de desplegar, abrir la aplicación como administradora. Al guardar el primer producto, la aplicación pedirá esa clave. La clave se conserva solo durante la sesión del navegador.
+
+El enlace público del catálogo es el mismo dominio seguido de ?catalogo=publico. El endpoint público devuelve únicamente nombre, precio, foto y stock disponible; no devuelve costo, ventas, gastos ni clientes.
+
+Para desplegar, subir la carpeta completa del proyecto a un flujo de despliegue compatible con Netlify que instale las dependencias y publique netlify.toml, public/ y netlify/functions/. No publicar solo public/ porque se perderían las funciones.
