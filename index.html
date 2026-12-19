@@ -139,7 +139,7 @@ const $=id=>document.getElementById(id);
 const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(Number(n)||0);
 const read=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-const API='/.netlify/functions/catalog';
+const API='/api/catalog';
 let catalogToken=sessionStorage.getItem('catalogAdminToken')||'';
 async function syncProducts(){if(!catalogToken){catalogToken=prompt('Ingresá la clave de administración del catálogo para sincronizar productos:')||'';if(!catalogToken)return false;sessionStorage.setItem('catalogAdminToken',catalogToken)}try{const r=await fetch(API+'?admin=1',{headers:{Authorization:'Bearer '+catalogToken}});if(!r.ok)throw new Error(r.status===401?'Clave incorrecta':'No se pudo leer el catálogo');const d=await r.json();products=Array.isArray(d.products)?d.products:products;write('miEmprendimientoProducts',products);return true}catch(e){alert(e.message+'; revisá la clave y la conexión.');return false}}
 async function saveProductsOnline(){if(!catalogToken){catalogToken=prompt('Ingresá la clave de administración del catálogo:')||'';if(!catalogToken)return false;sessionStorage.setItem('catalogAdminToken',catalogToken)}try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+catalogToken},body:JSON.stringify({products})});if(!r.ok)throw new Error(r.status===401?'Clave incorrecta':'No se pudo guardar online');return true}catch(e){alert('Los cambios quedaron guardados en este teléfono, pero no se pudieron sincronizar: '+e.message);return false}}
