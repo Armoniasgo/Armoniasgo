@@ -1,0 +1,12 @@
+name = "armoniasgo"
+main = "worker.js"
+compatibility_date = "2026-12-19"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[kv_namespaces]]
+binding = "CATALOG"
+id = "2dcae44dd25d4b43a5e96bf8c9629f4b"
