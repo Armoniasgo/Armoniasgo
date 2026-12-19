@@ -1,0 +1,10 @@
+{
+  "name": "Mi Emprendimiento",
+  "short_name": "Mi Emprendimiento",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff7fc",
+  "theme_color": "#ed2b91",
+  "description": "Administrá tus ventas, stock, gastos y clientes."
+}

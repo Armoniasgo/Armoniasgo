@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ed2b91">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Mi Emprendimiento</title>
+<style>
+:root{--pink:#ed2790;--pink2:#c91b78;--pale:#fff0f9;--ink:#28102f;--muted:#806d83;--line:#f2d8e9;--white:#fff;--shadow:0 8px 24px #8c286018}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#ffe5f4 0,#fff7fc 38%,#fff 100%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:90px}
+header{background:linear-gradient(110deg,#f8b9dd,#fff0fa 55%,#f6c8e5);padding:18px 18px 22px;box-shadow:0 5px 20px #a32b6910}
+.head{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px}.logo{width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:42px;box-shadow:0 4px 18px #a32b6920;flex-shrink:0}
+.brand{flex:1;min-width:0}.brand h1{font-family:"Trebuchet MS",system-ui,sans-serif;font-size:clamp(23px,5vw,39px);font-style:italic;font-weight:900;margin:0;line-height:1.1}.brand p{font-family:Georgia,serif;font-style:italic;font-size:17px;margin:7px 0 0}.head-actions{display:flex;gap:8px}.round{width:48px;height:48px;border:0;border-radius:50%;background:#ffffffa8;font-size:23px;color:var(--ink)}
+main{max-width:1120px;margin:0 auto;padding:16px 14px 25px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(110deg,#f02c98,#c91a7d);color:white;border-radius:25px;padding:15px 6px;box-shadow:0 8px 20px #d52a8a38}
+.metric{text-align:center;border-right:1px solid #ffffff55;padding:2px 5px;min-width:0}.metric:last-child{border:0}.metric .ico{font-size:24px}.metric small{display:block;font-size:clamp(11px,2.6vw,16px);font-weight:700}.metric strong{display:block;font-size:clamp(15px,3.7vw,25px);margin-top:3px;overflow-wrap:anywhere}
+.section-menu{display:flex;align-items:center;gap:9px;margin:20px 0 17px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:3px 2px 8px}.section-menu::-webkit-scrollbar{display:none}
+.section-menu button{flex:0 0 126px;min-height:112px;border:1px solid #f3d9e9;background:#fffaff;border-radius:25px;box-shadow:var(--shadow);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:16px;font-weight:800;scroll-snap-align:start}
+.section-menu button .tile-icon{font-size:34px;line-height:1.2}.section-menu button.active{background:linear-gradient(145deg,#ff4eae,#e71988);color:white;border-color:#ed2790;box-shadow:0 8px 18px #e51e8b40;transform:translateY(-2px)}
+.section-menu .edge{flex:0 0 34px;min-height:52px;width:34px;border-radius:50%;font-size:22px;color:#80557b;background:#fff}
+.panel{display:none;animation:show .2s ease}.panel.active{display:block}@keyframes show{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.section-card{background:#ffffffd9;border:1px solid #f2ddeb;border-radius:28px;padding:17px;box-shadow:var(--shadow);margin:12px 0}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.section-heading h2{font-size:clamp(20px,4vw,29px);margin:0;letter-spacing:-.5px}.section-heading .heading-icon{font-size:29px;margin-right:8px}
+button{cursor:pointer;font:inherit}.pink-btn{border:0;border-radius:30px;padding:12px 17px;background:linear-gradient(120deg,#ff4eae,#e71988);color:#fff;font-weight:800;box-shadow:0 5px 14px #e51e8b33;white-space:nowrap}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.product{border:1px solid #f0d9e8;border-radius:23px;overflow:hidden;background:#fff;box-shadow:0 4px 12px #64254c12;min-width:0}
+.product-photo{height:180px;background:#fff0f8;position:relative;display:grid;place-items:center;overflow:hidden}.product-photo img{width:100%;height:100%;object-fit:cover}.stock-tag{position:absolute;right:8px;top:9px;background:#c9ffe9;color:#075c42;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:850;box-shadow:0 2px 8px #0001}
+.product-info{padding:12px}.product-name{font-size:16px;font-weight:850;line-height:1.2;min-height:38px}.product-price{font-size:23px;font-weight:900;color:#d51c83;margin:7px 0}.product-meta{font-size:12px;color:var(--muted)}
+.stock-controls{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:9px}.stock-controls button{width:34px;height:34px;border:0;border-radius:50%;background:#f72d9c;color:#fff;font-size:22px;font-weight:800}.stock-controls .delete{background:#fff0f8;color:#40113d}.stock-controls b{font-size:17px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{margin-bottom:10px}.field.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:750;margin-bottom:5px;color:#644c63}input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff;font:inherit;color:var(--ink)}input:focus,textarea:focus,select:focus{outline:2px solid #f5b5da}
+.hidden{display:none!important}.subtle{color:var(--muted);font-size:13px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#fff4fa;color:#775f75}.empty{text-align:center;color:var(--muted);padding:25px}.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat-card{background:#fff4fa;border:1px solid var(--line);border-radius:17px;padding:14px}.stat-card small{color:var(--muted)}.stat-card strong{display:block;font-size:22px;color:#d51c83;margin-top:5px}
+.bottom-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border:1px solid #f1d8e8;border-radius:25px 25px 0 0;box-shadow:0 -6px 25px #76254b12;display:flex;justify-content:space-around;padding:9px 6px calc(9px + env(safe-area-inset-bottom));}
+.bottom-nav button{border:0;background:transparent;color:#4a294e;min-width:0;flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;font-size:12px;padding:5px 2px;border-radius:30px}.bottom-nav button .bico{font-size:23px}.bottom-nav button.active{background:#fbd5ed;color:#c91b78;font-weight:850}.bottom-nav button.center .bico{background:#ef2793;color:white;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;margin-top:-16px;box-shadow:0 5px 14px #e51e8b40}
+ .notice{padding:12px;border-radius:14px;background:#fff1f8;color:#8c3a6c;font-size:13px;margin-top:12px}
+.public-header{display:none;text-align:center;padding:22px 14px;background:linear-gradient(110deg,#f8b9dd,#fff0fa 55%,#f6c8e5)}
+.public-header h1{margin:0;font-size:clamp(25px,6vw,38px);font-style:italic}
+.public-header p{margin:7px 0 0;color:#6d4565}
+body.public-mode .public-header{display:block}
+body.public-mode header,body.public-mode .summary,body.public-mode #sectionMenu,body.public-mode .bottom-nav,body.public-mode #ventas,body.public-mode #gastos,body.public-mode #clientes,body.public-mode #inicio,body.public-mode #premium,body.public-mode #showProductForm,body.public-mode #productForm,body.public-mode .stock-controls,body.public-mode .notice{display:none!important}
+body.public-mode main{padding-top:18px}
+body.public-mode #productos{display:block!important}
+body.public-mode #productos .section-card{margin-top:0}
+body.public-mode #productos .section-heading{justify-content:center}
+body.public-mode #productos .section-heading h2{font-size:26px}
+body.public-mode .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.public-mode .product-photo{height:clamp(150px,35vw,260px)}
+body.public-mode .product-info{padding:14px}
+body.public-mode .product-name{font-size:17px}
+body.public-mode .product-price{font-size:25px}
+body.public-mode .product-meta{font-size:13px}
+.public-contact{display:none;text-align:center;padding:15px;background:#fff;border:1px solid var(--line);border-radius:18px;margin-top:15px;color:var(--muted)}
+body.public-mode .public-contact{display:block}
+@media(max-width:700px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-photo{height:145px}.section-menu button{flex-basis:112px;min-height:105px}.head-actions{display:none}.logo{width:62px;height:62px;font-size:35px}.brand p{font-size:14px}}
+@media(max-width:370px){.product-grid{grid-template-columns:1fr 1fr;gap:8px}.product-info{padding:9px}.product-price{font-size:20px}.product-photo{height:125px}.metric{padding:1px 2px}}
+</style>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('No se pudo activar el modo sin conexión:', err)));
+}
+</script>
+</head>
+<body>
+<header><div class="head"><div class="logo">🛍️</div><div class="brand"><h1>Mi Emprendimiento</h1><p>Organizá · Vendé · Crecé ♡</p></div><div class="head-actions"><button class="round" title="Notificaciones">♟</button><button class="round" title="Configuración">⚙</button></div></div></header>
+<div class="public-header"><h1>🛍️ Mi Emprendimiento</h1><p>Productos disponibles · Consultá nuestro catálogo</p></div>
+<main>
+<div class="summary">
+ <div class="metric"><div class="ico">▥</div><small>Ventas</small><strong id="metricSales">$0</strong></div>
+ <div class="metric"><div class="ico">📦</div><small>Productos</small><strong id="metricProducts">0</strong></div>
+ <div class="metric"><div class="ico">👥</div><small>Clientes</small><strong id="metricClients">0</strong></div>
+ <div class="metric"><div class="ico">▣</div><small>Gastos</small><strong id="metricExpenses">$0</strong></div>
+</div>
+
+<nav class="section-menu" id="sectionMenu">
+ <button class="edge" type="button" aria-label="Deslizar menú a la izquierda" onclick="scrollMenu(-1)">‹</button>
+ <button type="button" class="active" data-tab="productos"><span class="tile-icon">📦</span>Stock</button>
+ <button type="button" data-tab="ventas"><span class="tile-icon">🛒</span>Ventas</button>
+ <button type="button" data-tab="gastos"><span class="tile-icon">🧾</span>Gastos</button>
+ <button type="button" data-tab="clientes"><span class="tile-icon">👥</span>Clientes</button>
+ <button type="button" data-tab="premium"><span class="tile-icon">👑</span>Premium</button>
+ <button class="edge" type="button" aria-label="Deslizar menú a la derecha" onclick="scrollMenu(1)">›</button>
+</nav>
+
+<section id="productos" class="panel active">
+ <div class="section-card">
+  <div class="section-heading"><h2><span class="heading-icon">📦</span>Catálogo de Productos</h2><div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end"><button class="pink-btn" id="shareCatalog" type="button">↗ Compartir catálogo</button><button class="pink-btn" id="showProductForm">＋ Agregar</button></div></div>
+  <form id="productForm" class="hidden">
+   <div class="form-grid">
+    <div class="field full"><label>Foto del producto</label><input id="prodImage" type="file" accept="image/*"><div id="imgPreview" class="hidden" style="margin-top:8px"><img id="imgPreviewSrc" alt="Vista previa" style="width:100px;height:100px;object-fit:cover;border-radius:15px"></div></div>
+    <div class="field full"><label>Nombre del producto</label><input id="prodName" required placeholder="Ej. Pulsera corazón"></div>
+    <div class="field"><label>Precio de venta ($)</label><input id="prodPrice" type="number" min="0" step=".01" required placeholder="3000"></div>
+    <div class="field"><label>Costo ($)</label><input id="prodCost" type="number" min="0" step=".01" value="0"></div>
+    <div class="field"><label>Stock inicial</label><input id="prodStock" type="number" min="0" step="1" value="0" required></div>
+   </div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pink-btn" type="submit">Guardar producto</button><button class="pink-btn" type="button" id="cancelProduct" style="background:#f8e5f1;color:#7a3160;box-shadow:none">Cancelar</button></div>
+  </form>
+  <div class="product-grid" id="productsGrid"></div>
+  <div class="notice">Agregá una foto, precio y cantidad para armar tu catálogo visual.</div>
+  <div class="public-contact">¡Gracias por visitar nuestro catálogo! Consultanos para realizar tu pedido.</div>
+ </div>
+</section>
+
+<section id="ventas" class="panel">
+ <div class="section-card"><div class="section-heading"><h2>🛒 Registrar venta</h2></div>
+ <form id="saleForm"><div class="form-grid">
+  <div class="field full"><label>Producto / detalle</label><input id="saleName" required placeholder="Ej. Pulsera corazón"></div>
+  <div class="field"><label>Importe ($)</label><input id="saleAmount" type="number" min=".01" step=".01" required></div>
+  <div class="field"><label>Reposición %</label><input id="saleRep" type="number" min="0" max="100" value="50"></div>
+  <div class="field"><label>Para mí %</label><input id="saleMe" type="number" min="0" max="100" value="30"></div>
+  <div class="field"><label>Ahorro %</label><input id="saleSave" type="number" min="0" max="100" value="20"></div>
+ </div><div class="notice" id="salePreview">El reparto se calcula al completar el importe.</div><button class="pink-btn" style="margin-top:12px">Guardar venta</button></form>
+ </div>
+ <div class="section-card"><div class="section-heading"><h2>Historial de ventas</h2><button class="pink-btn" id="exportSales">⇩ Exportar</button></div><div class="table-wrap" id="salesTable"></div></div>
+</section>
+
+<section id="gastos" class="panel"><div class="section-card"><div class="section-heading"><h2>🧾 Registrar gasto</h2></div>
+ <form id="expenseForm"><div class="form-grid"><div class="field full"><label>Concepto</label><input id="expenseName" required placeholder="Compra de materiales"></div><div class="field"><label>Importe ($)</label><input id="expenseAmount" type="number" min=".01" step=".01" required></div><div class="field"><label>Fecha</label><input id="expenseDate" type="date" required></div></div><button class="pink-btn">Guardar gasto</button></form></div><div class="section-card"><h2>Gastos registrados</h2><div class="table-wrap" id="expensesTable"></div></div></section>
+
+<section id="clientes" class="panel"><div class="section-card"><div class="section-heading"><h2>👥 Mis clientes</h2></div>
+ <form id="clientForm"><div class="form-grid"><div class="field"><label>Nombre</label><input id="clientName" required></div><div class="field"><label>Teléfono</label><input id="clientPhone" type="tel"></div><div class="field full"><label>Notas</label><textarea id="clientNotes" rows="2" placeholder="Pedidos o preferencias"></textarea></div></div><button class="pink-btn">Agregar cliente</button></form></div><div class="section-card"><div class="table-wrap" id="clientsTable"></div></div></section>
+
+<section id="inicio" class="panel"><div class="section-card"><div class="section-heading"><h2>📊 Resumen de tu negocio</h2></div><div class="stat-grid" id="dashboardStats"></div><div id="dashboardSummary" class="notice"></div></div></section>
+
+<section id="premium" class="panel"><div class="section-card"><div class="section-heading"><h2>👑 Mi Emprendimiento Premium</h2></div><p>Estamos preparando herramientas avanzadas para ayudarte a crecer.</p><ul><li>Reportes avanzados por período.</li><li>Más herramientas de análisis.</li><li>Experiencia sin anuncios cuando se active.</li></ul><div class="notice">Premium y los anuncios todavía no están conectados. Esta pantalla no realiza cobros.</div></div></section>
+</main>
+
+<nav class="bottom-nav">
+ <button type="button" data-bottom="inicio" class="active"><span class="bico">⌂</span>Inicio</button>
+ <button type="button" data-bottom="ventas"><span class="bico">◷</span>Historial</button>
+ <button type="button" class="center" data-bottom="inicio"><span class="bico">▥</span> </button>
+ <button type="button" id="bottomExport"><span class="bico">▤</span>Reportes</button>
+ <button type="button" data-bottom="premium"><span class="bico">•••</span>Más</button>
+</nav>
+
+<script>
+const publicCatalog = new URLSearchParams(location.search).get('catalogo') === 'publico';
+if(publicCatalog) document.body.classList.add('public-mode');
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(Number(n)||0);
+const read=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const API='/.netlify/functions/catalog';
+let catalogToken=sessionStorage.getItem('catalogAdminToken')||'';
+async function syncProducts(){if(!catalogToken){catalogToken=prompt('Ingresá la clave de administración del catálogo para sincronizar productos:')||'';if(!catalogToken)return false;sessionStorage.setItem('catalogAdminToken',catalogToken)}try{const r=await fetch(API+'?admin=1',{headers:{Authorization:'Bearer '+catalogToken}});if(!r.ok)throw new Error(r.status===401?'Clave incorrecta':'No se pudo leer el catálogo');const d=await r.json();products=Array.isArray(d.products)?d.products:products;write('miEmprendimientoProducts',products);return true}catch(e){alert(e.message+'; revisá la clave y la conexión.');return false}}
+async function saveProductsOnline(){if(!catalogToken){catalogToken=prompt('Ingresá la clave de administración del catálogo:')||'';if(!catalogToken)return false;sessionStorage.setItem('catalogAdminToken',catalogToken)}try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+catalogToken},body:JSON.stringify({products})});if(!r.ok)throw new Error(r.status===401?'Clave incorrecta':'No se pudo guardar online');return true}catch(e){alert('Los cambios quedaron guardados en este teléfono, pero no se pudieron sincronizar: '+e.message);return false}}
+let sales=read('miEmprendimientoSales',[]),products=read('miEmprendimientoProducts',[]),expenses=read('miEmprendimientoExpenses',[]),clients=read('miEmprendimientoClients',[]);
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateText=d=>{let x=new Date(d);return d&&!isNaN(x)?x.toLocaleDateString('es-AR'):safe(d||'—')};
+function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#sectionMenu [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.bottom-nav [data-bottom]').forEach(b=>b.classList.toggle('active',b.dataset.bottom===id));let selected=document.querySelector(`#sectionMenu [data-tab="${id}"]`);if(selected)selected.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('#sectionMenu [data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.querySelectorAll('.bottom-nav [data-bottom]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.bottom)));
+window.scrollMenu=dir=>$('sectionMenu').scrollBy({left:dir*220,behavior:'smooth'});
+function render(){
+ const total=sales.reduce((a,x)=>a+Number(x.amount||0),0),spent=expenses.reduce((a,x)=>a+Number(x.amount||0),0),me=sales.reduce((a,x)=>a+Number(x.me||0),0);
+ $('metricSales').textContent=money(total);$('metricProducts').textContent=products.length;$('metricClients').textContent=clients.length;$('metricExpenses').textContent=money(spent);
+ const visibleProducts=publicCatalog?products.filter(p=>Number(p.stock)>0):products;
+ $('productsGrid').innerHTML=visibleProducts.length?visibleProducts.map(p=>{const photo=p.image?'<img src="'+p.image+'" alt="'+safe(p.name)+'">':'<span style="font-size:48px">🛍️</span>';const cost=publicCatalog?'':'<div class="product-meta">Costo: '+money(p.cost)+'</div>';const controls=publicCatalog?'':'<div class="stock-controls"><button type="button" onclick="changeStock(\''+String(p.id).replace(/'/g,"\\'")+'\',-1)" aria-label="Restar stock">−</button><b>'+ (Number(p.stock)||0) +'</b><button type="button" onclick="changeStock(\''+String(p.id).replace(/'/g,"\\'")+'\',1)" aria-label="Sumar stock">+</button><button type="button" class="delete" onclick="deleteProduct(\''+String(p.id).replace(/'/g,"\\'")+'\')" aria-label="Eliminar producto">▤</button></div>';return '<article class="product"><div class="product-photo">'+photo+'<span class="stock-tag">'+(Number(p.stock)>0?'Disponible':'Agotado')+'</span></div><div class="product-info"><div class="product-name">'+safe(p.name)+'</div><div class="product-price">'+money(p.price)+'</div>'+cost+controls+'</div></article>'}).join(''):'<div class="empty" style="grid-column:1/-1">'+(publicCatalog?'Por el momento no hay productos disponibles.':'Todavía no agregaste productos.<br>Presioná ＋ Agregar para crear tu catálogo.')+'</div>';
+ $('salesTable').innerHTML=sales.length?`<table><tr><th>Fecha</th><th>Detalle</th><th>Importe</th><th></th></tr>${sales.slice().reverse().map(x=>`<tr><td>${dateText(x.date)}</td><td>${safe(x.name)}</td><td>${money(x.amount)}</td><td><button onclick="deleteSale('${x.id}')">Eliminar</button></td></tr>`).join('')}</table>`:'<div class="empty">Todavía no hay ventas.</div>';
+ $('expensesTable').innerHTML=expenses.length?`<table><tr><th>Fecha</th><th>Concepto</th><th>Importe</th><th></th></tr>${expenses.slice().reverse().map(x=>`<tr><td>${dateText(x.date)}</td><td>${safe(x.name)}</td><td>${money(x.amount)}</td><td><button onclick="deleteExpense('${x.id}')">Eliminar</button></td></tr>`).join('')}</table>`:'<div class="empty">Todavía no hay gastos.</div>';
+ $('clientsTable').innerHTML=clients.length?`<table><tr><th>Nombre</th><th>Teléfono / notas</th><th></th></tr>${clients.map(x=>`<tr><td>${safe(x.name)}</td><td>${safe(x.phone)}<br>${safe(x.notes)}</td><td><button onclick="deleteClient('${x.id}')">Eliminar</button></td></tr>`).join('')}</table>`:'<div class="empty">Todavía no agregaste clientes.</div>';
+ $('dashboardStats').innerHTML=`<div class="stat-card"><small>Ventas acumuladas</small><strong>${money(total)}</strong></div><div class="stat-card"><small>Para mí</small><strong>${money(me)}</strong></div><div class="stat-card"><small>Gastos</small><strong>${money(spent)}</strong></div><div class="stat-card"><small>Ganancia después de gastos</small><strong>${money(me-spent)}</strong></div>`;
+ $('dashboardSummary').textContent=`Tenés ${sales.length} ventas, ${products.length} productos en stock y ${clients.length} clientes registrados.`;
+}
+window.changeStock=(id,n)=>{let p=products.find(x=>String(x.id)===String(id));if(p){p.stock=Math.max(0,Number(p.stock)+n);write('miEmprendimientoProducts',products);render();saveProductsOnline()}};
+window.deleteProduct=id=>{if(confirm('¿Eliminar este producto?')){products=products.filter(x=>String(x.id)!==String(id));write('miEmprendimientoProducts',products);render();saveProductsOnline()}};
+window.deleteSale=id=>{if(confirm('¿Eliminar esta venta?')){sales=sales.filter(x=>String(x.id)!==String(id));write('miEmprendimientoSales',sales);render()}};
+window.deleteExpense=id=>{if(confirm('¿Eliminar este gasto?')){expenses=expenses.filter(x=>String(x.id)!==String(id));write('miEmprendimientoExpenses',expenses);render()}};
+window.deleteClient=id=>{if(confirm('¿Eliminar este cliente?')){clients=clients.filter(x=>String(x.id)!==String(id));write('miEmprendimientoClients',clients);render()}};
+$('showProductForm').onclick=()=>{$('productForm').classList.toggle('hidden');$('showProductForm').textContent=$('productForm').classList.contains('hidden')?'＋ Agregar':'Cerrar'};
+$('cancelProduct').onclick=()=>{$('productForm').classList.add('hidden');$('showProductForm').textContent='＋ Agregar'};
+let productImage='';
+$('prodImage').addEventListener('change',()=>{let f=$('prodImage').files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Seleccioná una imagen.');return}let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let scale=Math.min(1,850/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);productImage=c.toDataURL('image/jpeg',.76);$('imgPreviewSrc').src=productImage;$('imgPreview').classList.remove('hidden')};im.src=r.result};r.readAsDataURL(f)});
+$('productForm').addEventListener('submit',async e=>{e.preventDefault();let p={id:String(Date.now()),name:$('prodName').value.trim(),price:Number($('prodPrice').value),cost:Number($('prodCost').value)||0,stock:Number($('prodStock').value),image:productImage};products.push(p);try{write('miEmprendimientoProducts',products)}catch(err){products.pop();alert('La foto ocupa demasiado espacio. Elegí una imagen más pequeña.');return}e.target.reset();productImage='';$('imgPreview').classList.add('hidden');$('productForm').classList.add('hidden');$('showProductForm').textContent='＋ Agregar';render();await saveProductsOnline()});
+$('saleForm').addEventListener('submit',e=>{e.preventDefault();let amount=Number($('saleAmount').value),r=Number($('saleRep').value),m=Number($('saleMe').value),s=Number($('saleSave').value),name=$('saleName').value.trim();if(r+m+s!==100||Math.min(r,m,s)<0){alert('Los porcentajes deben sumar 100%.');return}sales.push({id:Date.now(),name,amount,rep:amount*r/100,me:amount*m/100,save:amount*s/100,date:new Date().toISOString()});write('miEmprendimientoSales',sales);e.target.reset();$('saleRep').value=50;$('saleMe').value=30;$('saleSave').value=20;render();alert('Venta guardada')});
+$('saleAmount').addEventListener('input',()=>{let a=Number($('saleAmount').value)||0;$('salePreview').textContent=`Reposición ${money(a*Number($('saleRep').value)/100)} · Para mí ${money(a*Number($('saleMe').value)/100)} · Ahorro ${money(a*Number($('saleSave').value)/100)}`});
+$('expenseDate').value=new Date().toISOString().slice(0,10);
+$('expenseForm').addEventListener('submit',e=>{e.preventDefault();expenses.push({id:String(Date.now()),name:$('expenseName').value.trim(),amount:Number($('expenseAmount').value),date:$('expenseDate').value});write('miEmprendimientoExpenses',expenses);e.target.reset();$('expenseDate').value=new Date().toISOString().slice(0,10);render()});
+$('clientForm').addEventListener('submit',e=>{e.preventDefault();clients.push({id:String(Date.now()),name:$('clientName').value.trim(),phone:$('clientPhone').value.trim(),notes:$('clientNotes').value.trim()});write('miEmprendimientoClients',clients);e.target.reset();render()});
+function exportCSV(){if(!sales.length){alert('No hay ventas para exportar.');return}let rows=[['Fecha','Producto','Importe','Reposicion','Para mi','Ahorro'],...sales.map(x=>[x.date,x.name,x.amount,x.rep,x.me,x.save])],csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n'),blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ventas-mi-emprendimiento.csv';a.click();URL.revokeObjectURL(url)}
+$('exportSales').onclick=exportCSV;$('bottomExport').onclick=exportCSV;
+const shareButton=$('shareCatalog');
+if(shareButton) shareButton.onclick=async()=>{
+ const url=location.origin+location.pathname+'?catalogo=publico';
+ try{
+  if(navigator.share){await navigator.share({title:'Catálogo de Mi Emprendimiento',text:'Mirá los productos disponibles:',url});}
+  else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);alert('¡Link del catálogo copiado! Ya podés enviárselo a tus clientes.\\n\\n'+url);}
+  else {prompt('Copiá y compartí este link con tus clientes:',url);}
+ }catch(e){if(e.name!=='AbortError')prompt('Copiá y compartí este link:',url);}
+};
+if(publicCatalog){
+ document.title='Catálogo | Mi Emprendimiento';
+ const form=$('productForm'); if(form)form.remove();
+ fetch(API).then(r=>{if(!r.ok)throw new Error('No se pudo cargar el catálogo');return r.json()}).then(d=>{products=Array.isArray(d.products)?d.products:[];render()}).catch(()=>{products=products.filter(p=>Number(p.stock)>0);render();$('productsGrid').insertAdjacentHTML('beforebegin','<div class="notice">No se pudo actualizar el catálogo online. Mostramos los datos guardados en este dispositivo.</div>')});
+}else{
+ // Si ya se ingresó la clave en esta sesión, recuperar la lista del servidor.
+ if(catalogToken) syncProducts().then(()=>render());
+}
+render();
+</script>
+</body></html>
